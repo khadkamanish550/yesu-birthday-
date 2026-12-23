@@ -16,59 +16,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy Birthday My Love 💜🥳</title>
 
-/* Floating hearts */
-.floating-heart {
-  position: fixed;
-  bottom: -30px;
-  font-size: 22px;
-  animation: floatUp 8s linear infinite;
-  pointer-events: none;
-  z-index: 999;
-}
-
-@keyframes floatUp {
-  0% {
-    transform: translateY(0) rotate(0deg);
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-/* Glowing headings */
-h1, h2 {
-  animation: softGlow 3s ease-in-out infinite alternate;
-}
-
-@keyframes softGlow {
-  from {
-    text-shadow: 0 0 4px #ffb6c1;
-  }
-  to {
-    text-shadow: 0 0 16px #ff69b4;
-  }
-}
-
-/* Romantic memory cards */
-.memory {
-  animation: fadeIn 1.5s ease both;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
 <style>
 * { box-sizing: border-box; }
@@ -215,9 +162,85 @@ h1, h2 {
 .countdown small {
   color: #a34b70;
 }
+/* Floating hearts */
+.floating-heart {
+  position: fixed;
+  bottom: -40px;
+  font-size: 24px;
+  pointer-events: none;
+  z-index: 9999;
+  animation: floatUp 8s linear forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Glowing headings */
+h1, h2 {
+  animation: softGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes softGlow {
+  from {
+    text-shadow: 0 0 4px #ffb6c1;
+  }
+  to {
+    text-shadow: 0 0 16px #ff69b4;
+  }
+}
+
+/* Romantic memory cards */
+.memory {
+  animation: fadeIn 1.5s ease both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 </style>
 </head>
+<script>
+const hearts = ["💗", "💕", "❤️", "💖", "🌸"];
 
+setInterval(() => {
+  const heart = document.createElement("div");
+
+  heart.className = "floating-heart";
+
+  heart.textContent =
+    hearts[Math.floor(Math.random() * hearts.length)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+
+  heart.style.animationDuration =
+    (6 + Math.random() * 4) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 10000);
+
+}, 900);
+</script>
 <body>
 
 <header>
