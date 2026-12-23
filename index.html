@@ -1,4 +1,14 @@
+<section class="countdown-section">
+  <h2>🎂 The Wait Is Almost Over ❤️</h2>
+  <p>Something special begins when the clock strikes midnight, Yesu! 💗</p>
 
+  <div id="countdown" class="countdown">
+    <div><span id="days">00</span><small>Days</small></div>
+    <div><span id="hours">00</span><small>Hours</small></div>
+    <div><span id="minutes">00</span><small>Minutes</small></div>
+    <div><span id="seconds">00</span><small>Seconds</small></div>
+  </div>
+</section>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -180,7 +190,31 @@ h1, h2 {
     transform: translateY(0);
   }
 }
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
 
+.countdown div {
+  background: #ffe0eb;
+  padding: 15px;
+  border-radius: 15px;
+  min-width: 65px;
+}
+
+.countdown span {
+  display: block;
+  font-size: 25px;
+  font-weight: bold;
+  color: #d63384;
+}
+
+.countdown small {
+  color: #a34b70;
+}
 </style>
 </head>
 
@@ -390,6 +424,32 @@ setInterval(() => {
   setTimeout(() => heart.remove(), 10000);
 }, 900);
 </script>
+<script>
+const birthday = new Date("2026-12-24T00:00:00+05:45").getTime();
 
+const timer = setInterval(() => {
+  const now = Date.now();
+  const distance = birthday - now;
+
+  if (distance <= 0) {
+    document.getElementById("countdown").innerHTML =
+      "<h2>🎉 Happy Birthday, Yesu! ❤️</h2>";
+    clearInterval(timer);
+    return;
+  }
+
+  document.getElementById("days").textContent =
+    Math.floor(distance / (1000 * 60 * 60 * 24));
+
+  document.getElementById("hours").textContent =
+    Math.floor((distance / (1000 * 60 * 60)) % 24);
+
+  document.getElementById("minutes").textContent =
+    Math.floor((distance / (1000 * 60)) % 60);
+
+  document.getElementById("seconds").textContent =
+    Math.floor((distance / 1000) % 60);
+}, 1000);
+</script>
 </body>
 </html>
